@@ -305,11 +305,13 @@ export function NextSteps() {
 
 /** Seção de orçamento com o formulário já no contexto da página (âncora #orcamento). */
 export function ContactSection({
+    eyebrow = 'Orçamento',
     title,
     description,
     children,
     ...form
 }: {
+    eyebrow?: string;
     title: string;
     description: string;
     children?: ReactNode;
@@ -322,7 +324,7 @@ export function ContactSection({
             {/* No celular o formulário vem antes das etapas; no desktop elas ficam ao lado dele. */}
             <Container className="grid gap-x-12 gap-y-10 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-[auto_1fr] lg:gap-x-20">
                 <SectionHeading
-                    eyebrow="Orçamento"
+                    eyebrow={eyebrow}
                     title={title}
                     description={description}
                 />
@@ -331,7 +333,7 @@ export function ContactSection({
                 </div>
                 <div>
                     <h3 className="mb-4 text-base font-semibold text-slate-900">
-                        Como funciona a contratação
+                        Próximos passos
                     </h3>
                     <NextSteps />
                     {children}

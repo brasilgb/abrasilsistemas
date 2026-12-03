@@ -81,6 +81,7 @@ class Lead extends Model
         'vetorsales' => 'VetorSales',
         'vetorleads' => 'VetorLeads',
         'vetorsmart' => 'VetorSmart',
+        'vetorflex' => 'VetorFlex',
         // Nome anterior do VetorSales: mantido para os leads já gravados e para as importações que ainda o enviam.
         'vetorpet' => 'VetorPet (atual VetorSales)',
         'site' => 'Site institucional',
@@ -102,6 +103,7 @@ class Lead extends Model
         'vetorsales' => 'Sistema pronto — VetorSales',
         'vetorleads' => 'Sistema pronto — VetorLeads',
         'vetorsmart' => 'Demonstração — VetorSmart',
+        'vetorflex' => 'Demonstração — VetorFlex',
         'sistema_sob_medida' => 'Sistema sob medida',
         'site' => 'Site',
         'landing_page' => 'Landing Page',

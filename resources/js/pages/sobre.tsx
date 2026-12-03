@@ -33,7 +33,7 @@ const principles = [
     {
         title: 'Relacionamento de longo prazo',
         description:
-            'Um sistema não termina na entrega. Acompanhamos o uso, mantemos, corrigimos e evoluímos as soluções conforme a empresa cresce.',
+            'Um sistema não termina na entrega. Manutenção, correções e evolução podem continuar conforme a empresa cresce, nas condições definidas na proposta.',
     },
 ] as const;
 

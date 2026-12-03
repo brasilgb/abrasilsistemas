@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ArrowRight, ArrowUpRight, Quote } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Quote } from 'lucide-react';
 import {
     ButtonLink,
     Container,
@@ -14,10 +14,13 @@ import { serviceIcons } from '@/components/site/service-icons';
 import { SiteLayout } from '@/components/site/site-layout';
 import { SolutionsSlider } from '@/components/site/solutions-slider';
 import { heroImages } from '@/data/hero-images';
+import type { Product } from '@/data/site';
 import {
+    aboutPitch,
     caseStudies,
     contactHref,
     differentials,
+    followUp,
     homeFaq,
     processSteps,
     products,
@@ -25,6 +28,17 @@ import {
     technologyGroups,
 } from '@/data/site';
 import { useContact } from '@/lib/contact';
+
+/** Destino único do CTA "Conversar sobre meu projeto": formulário com o sob medida pré-selecionado. */
+const customProjectHref = contactHref('sistema_sob_medida');
+
+/** Situações reais que costumam virar um sistema sob medida. */
+const customSituations = [
+    'Os mesmos dados cadastrados mais de uma vez, em lugares diferentes',
+    'Informações espalhadas em planilhas que só uma pessoa entende',
+    'Ferramentas que precisam trocar dados e hoje dependem de redigitação',
+    'Um processo próprio da empresa que nenhum sistema pronto atende',
+];
 
 type BlogPostSummary = {
     id: number;
@@ -72,32 +86,110 @@ export default function Welcome({
                 <Container>
                     <div className="max-w-2xl">
                         <h1 className="text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-6xl">
-                            Tecnologia que transforma ideias em resultados.
+                            Sistemas prontos e sob medida para a rotina da sua
+                            empresa
                         </h1>
                         <p className="mt-6 text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">
-                            Desenvolvemos sites profissionais, sistemas sob
-                            medida e soluções digitais que ajudam empresas a
-                            organizar processos, ganhar produtividade e
-                            conquistar novas oportunidades.
+                            Criamos e mantemos nossos próprios sistemas. Também
+                            desenvolvemos software para empresas que precisam
+                            organizar um processo específico. Você conversa
+                            diretamente com quem desenvolve, do entendimento da
+                            sua rotina à implantação.
                         </p>
                         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                             <ButtonLink
-                                href="#orcamento"
+                                href="#sistemas"
                                 variant="inverse"
                                 arrow
                             >
-                                Solicitar orçamento
+                                Conhecer os sistemas prontos
                             </ButtonLink>
-                            <ButtonLink href="#servicos" variant="ghostInverse">
-                                Conhecer nossos serviços
+                            <ButtonLink
+                                href={customProjectHref}
+                                variant="ghostInverse"
+                            >
+                                Conversar sobre meu projeto
                             </ButtonLink>
                         </div>
                     </div>
                 </Container>
             </section>
 
+            {/* Sistemas prontos: logo após a primeira dobra, para quem chega de um post sobre um produto. */}
+            <section
+                id="sistemas"
+                className="scroll-mt-16 border-b border-slate-200 bg-slate-50 py-20 sm:py-24"
+            >
+                <Container>
+                    <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+                        <SectionHeading
+                            eyebrow="Sistemas prontos"
+                            title="Sistemas criados e mantidos pela ABrasil."
+                            description="Cada produto mostra o estágio em que está e uma tarefa que você pode ver funcionando na demonstração."
+                        />
+                        <Link
+                            href="/sistemas"
+                            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-blue-hover"
+                        >
+                            Ver todos os sistemas{' '}
+                            <ArrowRight className="size-4" />
+                        </Link>
+                    </div>
+                    <div className="mt-12 grid gap-6 md:grid-cols-2">
+                        {products.map((product) => (
+                            <ProductCard key={product.slug} product={product} />
+                        ))}
+                    </div>
+                </Container>
+            </section>
+
+            {/* Desenvolvimento sob medida */}
+            <section className="py-20 sm:py-24">
+                <Container className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
+                    <div>
+                        <SectionHeading
+                            eyebrow="Desenvolvimento sob medida"
+                            title="Conte como sua empresa trabalha"
+                            description="Gostamos de criar sistemas a partir de situações reais da rotina. Se nenhum produto pronto atende ao seu processo, desenvolvemos o sistema com você."
+                        />
+                        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                            <ButtonLink
+                                href={customProjectHref}
+                                variant="primary"
+                                arrow
+                            >
+                                Conversar sobre meu projeto
+                            </ButtonLink>
+                            <ButtonLink
+                                href="/desenvolvimento-de-sistemas"
+                                variant="secondary"
+                            >
+                                Quando faz sentido desenvolver
+                            </ButtonLink>
+                        </div>
+                    </div>
+                    <ul className="grid gap-3">
+                        {customSituations.map((situation) => (
+                            <li
+                                key={situation}
+                                className="flex gap-3 rounded-lg border border-slate-200 bg-white p-4 text-[15px] leading-6 text-slate-700"
+                            >
+                                <Check
+                                    className="mt-0.5 size-5 shrink-0 text-brand-blue"
+                                    aria-hidden="true"
+                                />
+                                {situation}
+                            </li>
+                        ))}
+                    </ul>
+                </Container>
+            </section>
+
             {/* Serviços */}
-            <section id="servicos" className="scroll-mt-16 py-20 sm:py-24">
+            <section
+                id="servicos"
+                className="scroll-mt-16 border-t border-slate-200 py-20 sm:py-24"
+            >
                 <Container>
                     <SectionHeading
                         eyebrow="Serviços"
@@ -168,9 +260,9 @@ export default function Welcome({
             <section className="py-20 sm:py-24">
                 <Container>
                     <SectionHeading
-                        eyebrow="Diferenciais"
-                        title="Engenharia de software a serviço da operação."
-                        description="Primeiro entendemos como a empresa funciona; depois escolhemos a tecnologia certa para resolver."
+                        eyebrow="Sobre a ABrasil"
+                        title={aboutPitch.title}
+                        description={aboutPitch.description}
                     />
                     <dl className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                         {differentials.map((item) => (
@@ -204,92 +296,44 @@ export default function Welcome({
                 </Container>
             </section>
 
-            {/* Sistemas prontos */}
-            <section className="border-b border-slate-200 bg-slate-50 py-20 sm:py-24">
-                <Container>
-                    <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            {/* Acompanhamento após a implantação (etapa "Evolução" do processo) */}
+            <section className="py-20 sm:py-24">
+                <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+                    <div>
                         <SectionHeading
-                            eyebrow="Soluções próprias"
-                            title="Sistemas criados e mantidos pela ABrasil."
-                            description="Cada produto mostra o estágio em que está, para você saber o que já pode usar."
+                            eyebrow="Acompanhamento"
+                            title={followUp.title}
+                            description={followUp.description}
                         />
-                        <Link
-                            href="/sistemas"
-                            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-blue-hover"
-                        >
-                            Ver todos os sistemas{' '}
-                            <ArrowRight className="size-4" />
-                        </Link>
+                        <div className="mt-8 rounded-lg border border-blue-200 bg-blue-50/50 p-6">
+                            <h3 className="text-base font-semibold text-slate-900">
+                                {followUp.example.title}
+                            </h3>
+                            <p className="mt-2 text-[15px] leading-7 text-slate-700">
+                                {followUp.example.description}
+                            </p>
+                        </div>
                     </div>
-                    <div className="mt-12 grid gap-6 md:grid-cols-2">
-                        {products.map((product) => (
-                            <article
-                                key={product.slug}
-                                className="flex flex-col rounded-lg border border-slate-200 bg-white p-6 sm:p-8"
+                    <dl className="grid content-start gap-6">
+                        {followUp.items.map((item) => (
+                            <div
+                                key={item.title}
+                                className="border-t border-slate-200 pt-5"
                             >
-                                <div className="flex items-center gap-4">
-                                    <img
-                                        src={product.logo}
-                                        alt=""
-                                        width={48}
-                                        height={48}
-                                        loading="lazy"
-                                        className={`size-12 shrink-0 ${product.logoClass}`}
-                                    />
-                                    <div>
-                                        <h3 className="text-xl font-semibold text-slate-900">
-                                            {product.name}
-                                        </h3>
-                                        <p
-                                            className={`text-sm font-medium ${product.accent}`}
-                                        >
-                                            {product.segment}
-                                        </p>
-                                        <div className="mt-2">
-                                            <ProductStatusBadge
-                                                status={product.status}
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                                <p className="mt-6 text-[15px] leading-7 text-slate-600">
-                                    {product.tagline}
-                                </p>
-                                <ul className="mt-5 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
-                                    {product.features
-                                        .slice(0, 4)
-                                        .map((feature) => (
-                                            <li
-                                                key={feature.title}
-                                                className="flex gap-2"
-                                            >
-                                                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-slate-400" />
-                                                {feature.title}
-                                            </li>
-                                        ))}
-                                </ul>
-                                <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
-                                    <ButtonLink
-                                        href={`/sistemas/${product.slug}`}
-                                        variant="primary"
-                                    >
-                                        Conhecer solução
-                                    </ButtonLink>
-                                    <ButtonLink
-                                        href={contactHref(product.contactType)}
-                                        variant="secondary"
-                                    >
-                                        Solicitar demonstração
-                                    </ButtonLink>
-                                </div>
-                            </article>
+                                <dt className="text-lg font-semibold text-slate-900">
+                                    {item.title}
+                                </dt>
+                                <dd className="mt-2 text-[15px] leading-7 text-slate-600">
+                                    {item.description}
+                                </dd>
+                            </div>
                         ))}
-                    </div>
+                    </dl>
                 </Container>
             </section>
 
             {/* Tecnologias */}
-            <section className="py-20 sm:py-28">
+            <section className="border-t border-slate-200 py-20 sm:py-28">
                 <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
                     <SectionHeading
                         eyebrow="Tecnologia"
@@ -512,5 +556,74 @@ export default function Welcome({
                 projectTypes={projectTypes}
             />
         </SiteLayout>
+    );
+}
+
+function ProductCard({ product }: { product: Product }) {
+    return (
+        <article className="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white">
+            {product.screenshot && (
+                <img
+                    src={product.screenshot.src}
+                    alt={product.screenshot.alt}
+                    width={product.screenshot.width}
+                    height={product.screenshot.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/9] w-full border-b border-slate-200 object-cover object-top"
+                />
+            )}
+            <div className="flex flex-1 flex-col p-6 sm:p-8">
+                <div className="flex items-center gap-4">
+                    <img
+                        src={product.logo}
+                        alt=""
+                        width={48}
+                        height={48}
+                        loading="lazy"
+                        className={`size-12 shrink-0 ${product.logoClass}`}
+                    />
+                    <div>
+                        <h3 className="text-xl font-semibold text-slate-900">
+                            {product.name}
+                        </h3>
+                        <p className={`text-sm font-medium ${product.accent}`}>
+                            {product.segment}
+                        </p>
+                        <div className="mt-2">
+                            <ProductStatusBadge status={product.status} />
+                        </div>
+                    </div>
+                </div>
+                <p className="mt-6 text-[15px] leading-7 text-slate-600">
+                    {product.tagline}
+                </p>
+                <div className="mt-5 rounded-md bg-slate-50 p-4">
+                    <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                        Veja funcionando
+                    </p>
+                    <p className="mt-1 text-[15px] font-semibold text-slate-900">
+                        {product.showcase.title}
+                    </p>
+                    <p className="mt-1 text-sm leading-6 text-slate-600">
+                        {product.showcase.description}
+                    </p>
+                </div>
+                <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
+                    <ButtonLink
+                        href={`/sistemas/${product.slug}`}
+                        variant="primary"
+                    >
+                        Conhecer {product.name}
+                    </ButtonLink>
+                    <ButtonLink
+                        href={contactHref(product.contactType)}
+                        variant="secondary"
+                    >
+                        Solicitar demonstração
+                    </ButtonLink>
+                </div>
+            </div>
+        </article>
     );
 }

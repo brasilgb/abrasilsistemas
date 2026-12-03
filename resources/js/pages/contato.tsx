@@ -3,7 +3,7 @@ import { Container, Eyebrow, HeroBackdrop } from '@/components/site/blocks';
 import { ContactForm, NextSteps } from '@/components/site/contact-form';
 import { SiteLayout } from '@/components/site/site-layout';
 import { heroImages } from '@/data/hero-images';
-import { services } from '@/data/site';
+import { products, services } from '@/data/site';
 import { useCompany, useContact, useSiteWhatsappUrl } from '@/lib/contact';
 
 export default function Contato({
@@ -14,6 +14,19 @@ export default function Contato({
     selectedType: string | null;
 }) {
     const contact = useContact();
+    // Vindo de "Solicitar demonstração" (?tipo=<produto>): título, texto e botão falam de demonstração.
+    const demoProduct = products.find(
+        (product) => product.contactType === selectedType,
+    );
+    const customProject = selectedType === 'sistema_sob_medida';
+    const formTitle = demoProduct
+        ? `Solicite uma demonstração do ${demoProduct.name}`
+        : customProject
+          ? 'Conte como sua empresa trabalha'
+          : 'Solicite um orçamento';
+    const formDescription = demoProduct
+        ? `Na demonstração, mostramos na prática: ${demoProduct.showcase.title.charAt(0).toLowerCase()}${demoProduct.showcase.title.slice(1)}. Informe ao menos um e-mail ou telefone para retorno.`
+        : 'Informe ao menos um e-mail ou telefone para retorno.';
     const company = useCompany();
     const details = [
         ['Telefone', company?.phone],
@@ -46,21 +59,31 @@ export default function Contato({
                 <Container className="grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16">
                     <div className="relative rounded-lg border border-slate-200 p-6 sm:p-8">
                         <h2 className="text-xl font-semibold text-slate-900">
-                            Solicite um orçamento
+                            {formTitle}
                         </h2>
                         <p className="mt-1 text-sm text-slate-500">
-                            Informe ao menos um e-mail ou telefone para retorno.
+                            {formDescription}
                         </p>
                         <div className="mt-6">
                             <ContactForm
+                                key={selectedType ?? 'geral'}
                                 projectTypes={projectTypes}
                                 selectedType={selectedType}
                                 placeholder={
-                                    services.find(
-                                        (service) =>
-                                            service.contactType ===
-                                            selectedType,
-                                    )?.formPlaceholder
+                                    demoProduct
+                                        ? 'Conte como a sua equipe trabalha hoje e o que você quer ver na demonstração.'
+                                        : services.find(
+                                              (service) =>
+                                                  service.contactType ===
+                                                  selectedType,
+                                          )?.formPlaceholder
+                                }
+                                submitLabel={
+                                    demoProduct
+                                        ? 'Solicitar demonstração'
+                                        : customProject
+                                          ? 'Conversar sobre meu projeto'
+                                          : undefined
                                 }
                             />
                         </div>

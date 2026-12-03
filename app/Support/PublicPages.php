@@ -66,7 +66,7 @@ class PublicPages
 
     /**
      * Produtos próprios com página em /sistemas/{slug}. Só entram aqui sistemas
-     * que existem e estão no ar; o estágio de cada um (disponível, em demonstração) fica em
+     * que existem e estão prontos; o estágio de cada um (disponível, em revisão) fica em
      * resources/js/data/site.ts.
      *
      * @var array<string, array{name: string, title: string, description: string, os: string, category: string}>
@@ -96,7 +96,14 @@ class PublicPages
         'vetorsmart' => [
             'name' => 'VetorSmart',
             'title' => 'VetorSmart — plataforma para prestadores de serviços | ABrasil Sistemas',
-            'description' => 'Site da empresa, atendimento no site, agenda, clientes e solicitações de serviço em uma plataforma. Em demonstração pela ABrasil Sistemas.',
+            'description' => 'Site da empresa, atendimento no site, agenda, clientes e solicitações de serviço em uma plataforma. Em revisão antes da liberação comercial.',
+            'os' => 'Web',
+            'category' => 'BusinessApplication',
+        ],
+        'vetorflex' => [
+            'name' => 'VetorFlex',
+            'title' => 'VetorFlex — gestão modular para pequenos negócios | ABrasil Sistemas',
+            'description' => 'Vendas, PDV, estoque, compras, financeiro, Pix e documentos fiscais: a empresa escolhe as aplicações que usa. Em revisão antes da liberação comercial.',
             'os' => 'Web',
             'category' => 'BusinessApplication',
         ],
@@ -122,6 +129,7 @@ class PublicPages
         'vetorsales' => 'Equipe comercial reunida em torno de um notebook e um tablet, analisando relatórios de vendas sobre a mesa',
         'vetorleads' => 'Profissional sorridente trabalhando em um notebook em um escritório iluminado, com plantas ao fundo',
         'vetorsmart' => 'Símbolo do VetorSmart, uma letra V azul com pontos conectados, sobre fundo azul-escuro',
+        'vetorflex' => 'Símbolo do VetorFlex, uma letra V azul com pontos verdes conectados, sobre fundo azul-escuro',
         'sobre' => 'Dois colegas analisando juntos um projeto no notebook, com diagramas no quadro ao fundo',
         'contato' => 'Profissional conversando ao telefone com um cliente em frente ao notebook',
         'seo' => 'Notebook exibindo gráficos de desempenho de um site, com tempo de carregamento e taxa de rejeição',
@@ -186,14 +194,14 @@ class PublicPages
     public const PAGES = [
         'home' => [
             'path' => '/', 'label' => 'Página inicial', 'group' => 'Institucional', 'hero' => 'home',
-            'title' => 'ABrasil Sistemas — Sites, sistemas sob medida e automação para empresas',
-            'description' => 'Sites profissionais, sistemas sob medida, aplicativos, automação e integrações para empresas organizarem processos e conquistarem oportunidades. Peça um orçamento.',
+            'title' => 'ABrasil Sistemas — Sistemas prontos e sob medida para a rotina da sua empresa',
+            'description' => 'Sistemas próprios para assistências técnicas, equipes de vendas e prestadores de serviços, e software sob medida para processos específicos. Fale direto com quem desenvolve.',
             'changefreq' => 'weekly', 'priority' => '1.0',
         ],
         'sistemas' => [
             'path' => '/sistemas', 'label' => 'Sistemas (produtos)', 'group' => 'Produtos', 'hero' => 'sistemas',
-            'title' => 'Sistemas para empresas: VetorOS, VetorSales, VetorLeads e VetorSmart | ABrasil',
-            'description' => 'VetorOS para assistências técnicas, VetorSales para equipes de vendas, VetorLeads para prospecção e VetorSmart, em demonstração, para prestadores de serviços.',
+            'title' => 'Sistemas para empresas: VetorOS, VetorSales, VetorLeads, VetorSmart e VetorFlex | ABrasil',
+            'description' => 'VetorOS para assistências técnicas, VetorSales para equipes de vendas e VetorLeads para prospecção. Em revisão: VetorSmart, para prestadores de serviços, e VetorFlex, gestão modular.',
             'changefreq' => 'monthly', 'priority' => '0.9',
         ],
         'servicos' => [
@@ -205,7 +213,7 @@ class PublicPages
         'sobre' => [
             'path' => '/sobre', 'label' => 'Sobre', 'group' => 'Institucional', 'hero' => 'sobre',
             'title' => 'Sobre a ABrasil Sistemas — empresa de tecnologia e software',
-            'description' => 'Conheça a ABrasil Sistemas: como trabalhamos, o que desenvolvemos e por que acompanhamos cada sistema depois que ele entra em operação.',
+            'description' => 'Conheça a ABrasil Sistemas: como trabalhamos, o que desenvolvemos e como cuidamos de cada sistema depois que ele entra em operação.',
             'changefreq' => 'monthly', 'priority' => '0.6',
         ],
         'contato' => [

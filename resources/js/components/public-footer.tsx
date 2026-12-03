@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { Mail, MessageCircle } from 'lucide-react';
-import { products, services } from '@/data/site';
+import { brandSignature, products, services } from '@/data/site';
 import { useCompany, useContact, useSiteWhatsappUrl } from '@/lib/contact';
 import { PublicBrand } from './public-brand';
 
@@ -45,8 +45,8 @@ export function PublicFooter() {
                 <div>
                     <PublicBrand inverse />
                     <p className="mt-5 max-w-xs text-sm leading-6 text-slate-400">
-                        Tecnologia que transforma ideias em resultados. Produtos
-                        próprios, sites e sistemas sob medida.
+                        {brandSignature} Produtos próprios, sites e sistemas sob
+                        medida.
                     </p>
                 </div>
                 <FooterColumn

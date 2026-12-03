@@ -20,6 +20,7 @@ export type HeroImageKey =
     | 'vetorsales'
     | 'vetorleads'
     | 'vetorsmart'
+    | 'vetorflex'
     | 'sobre'
     | 'contato'
     | 'seo';
@@ -92,6 +93,11 @@ export const heroImages: Record<HeroImageKey, HeroImage> = {
     vetorsmart: {
         key: 'vetorsmart',
         alt: 'Símbolo do VetorSmart, uma letra V azul com pontos conectados, sobre fundo azul-escuro',
+        position: '85% center',
+    },
+    vetorflex: {
+        key: 'vetorflex',
+        alt: 'Símbolo do VetorFlex, uma letra V azul com pontos verdes conectados, sobre fundo azul-escuro',
         position: '85% center',
     },
     sobre: {

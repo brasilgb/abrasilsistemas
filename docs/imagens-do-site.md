@@ -28,12 +28,17 @@ A atribuição abaixo é um registro interno. A licença não obriga a exibir cr
 | `vetorsales` | VetorSales | Material oficial do VetorSales | `vetorsales/public/images/vetorsales-commercial-hero.webp` (o mesmo hero do site vetorsales.com.br) | 1672×941 |
 | `vetorleads` | VetorLeads | Material oficial do projeto `vetorleads` | `vetorleads/public/images/vetorleads-hero-green-1280.webp` (recorte 16:9 de 1280×720; variante de 1920 px ampliada) | 1280×853 |
 | `vetorsmart` | VetorSmart | Material próprio | Símbolo oficial (`vetorsmart/public/images/vetor-smart-logo-transparent.png`) sobre fundo gerado por PHP GD; sem foto de terceiros | 512×369 (símbolo) |
+| `vetorflex` | VetorFlex | Material próprio | Símbolo oficial (`vetorflex/public/brand/vetorflex-mark.png`) sobre fundo gerado por PHP GD; sem foto de terceiros | 512×512 (símbolo) |
 | `sobre` | Sobre | Vitaly Gariev | [tp_SwN8pC0A](https://unsplash.com/photos/two-colleagues-collaborating-on-a-laptop-at-a-desk-tp_SwN8pC0A) | 3840×2160 |
 | `contato` | Contato | Vitaly Gariev | [L0rCfOSyUlQ](https://unsplash.com/photos/man-talking-on-phone-in-workspace-L0rCfOSyUlQ) | 3840×2160 |
 | `seo` | SEO técnico e otimização de sites | Luke Chesser | [JKUTrJ4vK00](https://unsplash.com/photos/graphs-of-performance-analytics-on-a-laptop-screen-JKUTrJ4vK00) | 4810×3207 |
 
 A foto `seo` foi acrescentada na ABRASIL-SEO-FINAL-01, com as variantes geradas por PHP GD (mesmos
 tamanhos e qualidades das demais).
+
+VetorFlex: `public/images/dashboard-vetorflex.webp` e `public/images/logo_vetorflex.webp` são cópias de
+`vetorflex/public/images/landing/painel.webp` (captura do ambiente de demonstração, 1440×900) e de
+`vetorflex/public/brand/vetorflex-mark.webp`.
 
 Capturas reais de produto: `public/images/dashboard-vetoros.webp` (painel do VetorOS, já usado
 desde a ABRASIL-WEB-01) continua na home, em Sistemas prontos e na página do VetorOS.

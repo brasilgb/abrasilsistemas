@@ -24,7 +24,7 @@ export default function Sistemas({
             <PageHero
                 eyebrow="Sistemas prontos"
                 title="Produtos de software criados e mantidos pela ABrasil."
-                lead="Sistemas para segmentos específicos, usados pelo navegador e em evolução constante. Cada um mostra o estágio em que está: disponível, em demonstração ou em desenvolvimento."
+                lead="Sistemas para segmentos específicos, usados pelo navegador e em evolução constante. Cada um mostra o estágio em que está: disponível, em revisão ou em desenvolvimento."
                 image={heroImages.sistemas}
                 visual={
                     vetorOs.screenshot ? (

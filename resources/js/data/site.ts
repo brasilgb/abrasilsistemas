@@ -50,8 +50,8 @@ export type Service = {
     seoIncluded?: boolean;
 };
 
-/** Estágio real do produto (conferido em 2026-11 nos projetos e nos sites publicados). */
-export type ProductStatus = 'available' | 'demo' | 'development';
+/** Estágio real do produto (conferido em 2026-12 nos projetos e nos sites publicados). */
+export type ProductStatus = 'available' | 'review' | 'development';
 
 export const productStatuses: Record<
     ProductStatus,
@@ -61,10 +61,10 @@ export const productStatuses: Record<
         label: 'Disponível',
         description: 'Em operação, com cadastro online aberto.',
     },
-    demo: {
-        label: 'Em demonstração',
+    review: {
+        label: 'Em revisão',
         description:
-            'No ar e apresentado pela equipe; a contratação comercial ainda não foi aberta.',
+            'Pronto e em revisão antes da liberação comercial; a equipe apresenta o sistema em demonstração.',
     },
     development: {
         label: 'Em desenvolvimento',
@@ -94,9 +94,12 @@ export type Product = {
     deployment: string;
     integrations: string[];
     screenshot?: { src: string; alt: string; width: number; height: number };
+    /** Uma tarefa que o visitante vê funcionando na demonstração (só fluxos que existem no produto). */
+    showcase: { title: string; description: string };
     /** Foto do segmento no hero (ver data/hero-images.ts). */
     heroImage: HeroImageKey;
-    externalUrl: string;
+    /** Site do produto. Sem domínio público confirmado, o botão secundário não aparece. */
+    externalUrl?: string;
     /** Página de cadastro do teste gratuito, quando diferente da página do produto. */
     signupUrl?: string;
     /** Rótulo do botão secundário (padrão: "Criar conta e testar grátis"), quando o produto não tem teste gratuito. */
@@ -217,7 +220,7 @@ export const services: Service[] = [
             {
                 title: 'Evolução',
                 description:
-                    'Acompanhamos o uso, corrigimos e evoluímos o sistema.',
+                    'Correções e evolução conforme as condições definidas na proposta.',
             },
         ],
         faq: [
@@ -235,7 +238,7 @@ export const services: Service[] = [
             },
             {
                 question: 'Vocês dão suporte depois da implantação?',
-                answer: 'Sim. Acompanhamos o sistema em produção, com correções e evolução contínua conforme a operação muda.',
+                answer: 'Sim. As condições de suporte e as revisões após a implantação ficam definidas na proposta, incluindo correções e evolução conforme a operação muda.',
             },
         ],
         related: [
@@ -1036,6 +1039,11 @@ export const products: Product[] = [
             height: 934,
         },
         externalUrl: 'https://vetoros.com.br',
+        showcase: {
+            title: 'Acompanhar uma ordem de serviço da entrada à conclusão',
+            description:
+                'O equipamento é recebido, o orçamento é aprovado, as peças saem do estoque e a entrega gera o recibo. Durante todo o processo, o cliente acompanha o status pelo link do portal.',
+        },
         contactType: 'vetoros',
         faq: [
             {
@@ -1123,6 +1131,11 @@ export const products: Product[] = [
         integrations: ['Aplicativo Android sincronizado com o painel web'],
         externalUrl: 'https://vetorsales.com.br',
         signupUrl: 'https://vetorsales.com.br/register',
+        showcase: {
+            title: 'Montar um pedido durante a visita',
+            description:
+                'O vendedor escolhe o cliente, adiciona os itens com a tabela de preço e as condições comerciais, e o sistema calcula descontos, totais e a comissão do pedido.',
+        },
         contactType: 'vetorsales',
         faq: [
             {
@@ -1218,6 +1231,11 @@ export const products: Product[] = [
         ],
         externalUrl: 'https://vetorleads.com.br',
         secondaryCtaLabel: 'Conhecer o sistema',
+        showcase: {
+            title: 'Levar uma empresa da prospecção à oportunidade ganha',
+            description:
+                'A empresa é captada no Google Maps pela extensão AB Prospect, recebe o score de aderência e avança no funil Kanban, com responsável e próximo contato.',
+        },
         contactType: 'vetorleads',
         faq: [
             {
@@ -1240,7 +1258,7 @@ export const products: Product[] = [
     },
     {
         slug: 'vetorsmart',
-        status: 'demo',
+        status: 'review',
         heroImage: 'vetorsmart',
         name: 'VetorSmart',
         segment: 'Empresas prestadoras de serviços',
@@ -1300,15 +1318,20 @@ export const products: Product[] = [
         ],
         platforms: ['Web (computador, tablet e celular)'],
         deployment:
-            'Em demonstração: apresentação conduzida pela equipe. As condições comerciais ainda estão em definição.',
+            'Em revisão antes da liberação comercial: apresentação conduzida pela equipe em demonstração.',
         integrations: ['Domínio próprio para o site da empresa'],
         externalUrl: 'https://vetorsmart.com.br',
         secondaryCtaLabel: 'Visitar o site do VetorSmart',
+        showcase: {
+            title: 'Receber um agendamento pelo site',
+            description:
+                'O visitante conversa com o atendimento virtual no site da empresa, escolhe um horário disponível e o pedido chega à agenda do profissional.',
+        },
         contactType: 'vetorsmart',
         faq: [
             {
                 question: 'O VetorSmart já pode ser contratado?',
-                answer: 'A plataforma está no ar em fase de demonstração. Apresentamos o sistema e avaliamos o uso na sua empresa; as condições comerciais ainda estão em definição.',
+                answer: 'O VetorSmart está pronto e em revisão antes da liberação comercial. Enquanto isso, apresentamos o sistema em demonstração e avaliamos o uso na sua empresa.',
             },
             {
                 question: 'Para quem ele foi feito?',
@@ -1321,6 +1344,101 @@ export const products: Product[] = [
             {
                 question: 'O que ainda está em desenvolvimento?',
                 answer: 'A interpretação de mensagens por modelo de IA, o painel Meu Crescimento, o pedido de avaliação no Google, o atendimento por WhatsApp e o aplicativo.',
+            },
+        ],
+    },
+    {
+        // Dados conferidos no projeto vetorflex (catálogo de aplicações, página comercial e docs/COMMERCIAL.md).
+        // Ainda sem domínio público: sem externalUrl e sem teste gratuito publicado.
+        slug: 'vetorflex',
+        status: 'review',
+        heroImage: 'vetorflex',
+        name: 'VetorFlex',
+        segment: 'Pequenos negócios',
+        tagline: 'Gestão modular, com as aplicações que o seu negócio usa.',
+        logo: '/images/logo_vetorflex.webp',
+        logoClass: 'rounded-xl bg-white object-contain p-1',
+        accent: 'text-teal-700',
+        problem:
+            'Pequenos negócios costumam pagar por sistemas grandes demais ou controlar vendas, estoque e contas em ferramentas separadas. No VetorFlex, a empresa escolhe as aplicações de que precisa (clientes, produtos, compras, vendas, PDV, estoque, financeiro, Pix e documentos fiscais) e inclui outras conforme cresce.',
+        pains: [
+            'Sistema de gestão com módulos que a empresa não usa',
+            'Vendas, estoque e contas controlados em lugares diferentes',
+            'Balcão sem frente de caixa organizada',
+            'Custo e saldo de mercadorias difíceis de conferir',
+        ],
+        features: [
+            {
+                title: 'Vendas e PDV',
+                description:
+                    'Orçamento que vira venda, entregas, retiradas e devoluções, e frente de caixa com pagamentos combinados, sangrias e suprimentos.',
+            },
+            {
+                title: 'Produtos e estoque',
+                description:
+                    'Catálogo com variações e código de barras, saldos por depósito, transferências, inventário e alerta de estoque mínimo.',
+            },
+            {
+                title: 'Compras',
+                description:
+                    'Fornecedores, pedidos de compra e recebimentos, com custo médio atualizado.',
+            },
+            {
+                title: 'Financeiro',
+                description:
+                    'Contas a pagar e a receber, parcelas, recorrências, fluxo de caixa e conciliação.',
+            },
+            {
+                title: 'Pagamentos por Pix',
+                description:
+                    'Cobrança com QR Code e link pela conta da própria empresa no provedor, com confirmação automática.',
+            },
+            {
+                title: 'Documentos fiscais',
+                description:
+                    'NFS-e, NF-e e NFC-e pelo provedor fiscal integrado, depois de configurado e homologado para a empresa.',
+            },
+        ],
+        outcomes: [
+            'Só as aplicações que a empresa usa',
+            'Venda, estoque e financeiro conectados',
+            'Novas aplicações incluídas sem perder os dados',
+        ],
+        platforms: ['Web (computador, tablet e celular)'],
+        deployment:
+            'Em revisão antes da liberação comercial: apresentação conduzida pela equipe em demonstração.',
+        integrations: [
+            'Pix pela conta da empresa no provedor',
+            'Provedor de documentos fiscais',
+        ],
+        screenshot: {
+            src: '/images/dashboard-vetorflex.webp',
+            alt: 'Painel do VetorFlex com as aplicações da empresa: clientes, produtos, compras, vendas, financeiro e estoque',
+            width: 1440,
+            height: 900,
+        },
+        showcase: {
+            title: 'Montar o sistema com as aplicações da empresa',
+            description:
+                'A empresa escolhe as aplicações, registra uma venda no PDV e vê a baixa no estoque e o lançamento no financeiro.',
+        },
+        contactType: 'vetorflex',
+        faq: [
+            {
+                question: 'O VetorFlex já pode ser contratado?',
+                answer: 'O VetorFlex está pronto e em revisão antes da liberação comercial. Enquanto isso, apresentamos o sistema em demonstração a partir da rotina da sua empresa.',
+            },
+            {
+                question: 'Preciso usar todas as aplicações?',
+                answer: 'Não. Cada aplicação funciona sozinha. Quando uma depende de outra, o sistema mostra e inclui a dependência automaticamente.',
+            },
+            {
+                question: 'Posso incluir ou remover aplicações depois?',
+                answer: 'Sim. O responsável pela empresa gerencia as aplicações no painel. Remover uma aplicação preserva os dados já registrados.',
+            },
+            {
+                question: 'O sistema emite nota fiscal e recebe Pix?',
+                answer: 'As aplicações Documentos Fiscais e Pagamentos usam a conta da própria empresa nos provedores integrados. Elas exigem configuração, como certificado digital e credenciais, e só liberam a operação real depois de homologadas.',
             },
         ],
     },
@@ -1345,7 +1463,7 @@ export const differentials = [
     {
         title: 'Contato com quem desenvolve',
         description:
-            'Você conversa direto com a equipe técnica, do diagnóstico à manutenção.',
+            'Você conversa direto com a equipe técnica, do diagnóstico à implantação.',
     },
     {
         title: 'Escopo por escrito',
@@ -1365,9 +1483,47 @@ export const differentials = [
     {
         title: 'Evolução depois da entrega',
         description:
-            'Acompanhamos o uso, corrigimos e evoluímos conforme a empresa muda.',
+            'Correções e evolução conforme a empresa muda, nas condições definidas na proposta.',
     },
 ] as const;
+
+/** Assinatura curta da marca (rodapé e comunicação institucional). */
+export const brandSignature =
+    'Criamos sistemas para quem faz a empresa funcionar.';
+
+/** Apresentação da ABrasil na seção de diferenciais da home. */
+export const aboutPitch = {
+    title: 'Gostamos de criar sistemas. Gostamos de entender como sua empresa funciona.',
+    description:
+        'Desenvolvemos e mantemos nossos próprios produtos. Nos projetos sob medida, começamos pela rotina do cliente: conversamos com quem usa o sistema no dia a dia e entendemos onde a equipe perde tempo. Depois da implantação, acompanhamos o uso conforme o combinado na proposta.',
+} as const;
+
+/**
+ * Acompanhamento depois da implantação. Prazos de suporte e revisões variam por projeto e
+ * ficam na proposta: não publicar SLA aqui sem confirmação comercial.
+ */
+export const followUp = {
+    title: 'Depois da implantação, acompanhamos o uso de verdade.',
+    description:
+        'Um sistema só está pronto quando a equipe consegue usá-lo na rotina. Por isso, depois de colocar em produção, voltamos para conferir o uso com quem trabalha com ele.',
+    example: {
+        title: 'Um exemplo, numa assistência técnica',
+        description:
+            'Conferimos com a equipe se ela consegue localizar uma OS pendente e identificar quem precisa dar o próximo retorno ao cliente. Se a tela não ajuda, ajustamos.',
+    },
+    items: [
+        {
+            title: 'Revisão do uso',
+            description:
+                'Conferimos com quem usa o sistema se as telas ajudam na rotina e ajustamos o que atrapalha.',
+        },
+        {
+            title: 'Condições por escrito',
+            description:
+                'As condições de suporte e as revisões após a implantação ficam definidas na proposta.',
+        },
+    ],
+} as const;
 
 export const homeFaq = [
     {
@@ -1424,7 +1580,8 @@ export const processSteps = [
     },
     {
         title: 'Evolução',
-        description: 'Mantemos, acompanhamos e melhoramos continuamente.',
+        description:
+            'Suporte, revisões e melhorias nas condições definidas na proposta.',
     },
 ] as const;
 

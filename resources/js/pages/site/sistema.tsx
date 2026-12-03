@@ -28,6 +28,9 @@ export default function SistemaPage({
         return null;
     }
 
+    // Sem site público confirmado (ex.: VetorFlex), fica só o pedido de demonstração.
+    const secondaryHref = product.signupUrl ?? product.externalUrl;
+
     return (
         <SiteLayout>
             <section className="relative isolate overflow-hidden bg-brand-navy pt-28 pb-16 text-white sm:pt-32 sm:pb-20">
@@ -74,15 +77,15 @@ export default function SistemaPage({
                                 >
                                     Solicitar demonstração
                                 </ButtonLink>
-                                <ButtonLink
-                                    href={
-                                        product.signupUrl ?? product.externalUrl
-                                    }
-                                    variant="ghostInverse"
-                                >
-                                    {product.secondaryCtaLabel ??
-                                        'Criar conta e testar grátis'}
-                                </ButtonLink>
+                                {secondaryHref && (
+                                    <ButtonLink
+                                        href={secondaryHref}
+                                        variant="ghostInverse"
+                                    >
+                                        {product.secondaryCtaLabel ??
+                                            'Criar conta e testar grátis'}
+                                    </ButtonLink>
+                                )}
                             </div>
                         </div>
                         {product.screenshot && (
@@ -155,6 +158,17 @@ export default function SistemaPage({
                                 </p>
                             </div>
                         ))}
+                    </div>
+                    <div className="mt-6 rounded-lg border border-blue-200 bg-blue-50/50 p-6">
+                        <p className="text-xs font-semibold tracking-wider text-brand-blue-hover uppercase">
+                            Veja funcionando na demonstração
+                        </p>
+                        <h3 className="mt-1 text-lg font-semibold text-slate-900">
+                            {product.showcase.title}
+                        </h3>
+                        <p className="mt-2 text-[15px] leading-7 text-slate-700">
+                            {product.showcase.description}
+                        </p>
                     </div>
                     {product.inDevelopment && (
                         <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-6">
@@ -235,6 +249,7 @@ export default function SistemaPage({
 
             <ContactSection
                 key={product.slug}
+                eyebrow="Demonstração"
                 title={`Veja o ${product.name} na rotina da sua empresa.`}
                 description={
                     product.freeTrial

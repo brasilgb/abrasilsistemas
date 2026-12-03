@@ -156,12 +156,24 @@ test('too many submissions return a message in the form', function () {
     expect(Lead::query()->count())->toBe(5);
 });
 
-test('VetorSmart is presented as a demonstration, with its pending features apart', function () {
+test('VetorSmart and VetorFlex are shown as under review, with a demonstration request', function (string $slug) {
     $site = file_get_contents(resource_path('js/data/site.ts'));
 
-    expect(preg_match("/slug: 'vetorsmart',\n        status: 'demo',/", $site))->toBe(1)
-        ->and(Lead::CONTACT_PROJECT_TYPES)->toHaveKey('vetorsmart');
-    $this->get('/sitemap.xml')->assertSee(url('/sistemas/vetorsmart'), false);
+    expect(preg_match("/slug: '{$slug}',\n        status: 'review',/", $site))->toBe(1)
+        ->and($site)->toContain("label: 'Em revisão'")->not->toContain("'demo'")
+        ->and(Lead::CONTACT_PROJECT_TYPES)->toHaveKey($slug);
+    $this->get('/sitemap.xml')->assertSee(url('/sistemas/'.$slug), false);
+    $this->get('/sistemas/'.$slug)->assertOk();
+    $this->get('/contato?tipo='.$slug)->assertOk()
+        ->assertInertia(fn ($page) => $page->where('selectedType', $slug));
+})->with(['vetorsmart', 'vetorflex']);
+
+test('the follow-up section states that support conditions are set in the proposal', function () {
+    $site = file_get_contents(resource_path('js/data/site.ts'));
+
+    expect($site)->toContain('As condições de suporte e as revisões após a implantação ficam definidas na proposta.')
+        ->not->toContain('primeiras semanas')
+        ->not->toContain('equipe que construiu');
 });
 
 test('the hero image is preloaded on pages that have one', function () {
