@@ -12,7 +12,6 @@ import { ContactSection } from '@/components/site/contact-form';
 import { ProductStatusBadge } from '@/components/site/product-status';
 import { serviceIcons } from '@/components/site/service-icons';
 import { SiteLayout } from '@/components/site/site-layout';
-import { SolutionsSlider } from '@/components/site/solutions-slider';
 import { heroImages } from '@/data/hero-images';
 import type { Product } from '@/data/site';
 import {
@@ -24,12 +23,20 @@ import {
     homeFaq,
     processSteps,
     products,
+    productStatuses,
     services,
     technologyGroups,
 } from '@/data/site';
 import { useContact } from '@/lib/contact';
 
-/** Destino único do CTA "Conversar sobre meu projeto": formulário com o sob medida pré-selecionado. */
+const featuredProduct = products.find((product) => product.slug === 'vetoros');
+const availableProducts = products.filter(
+    (product) => product.status === 'available' && product !== featuredProduct,
+);
+const productsInReview = products.filter(
+    (product) => product.status !== 'available',
+);
+
 const customProjectHref = contactHref('sistema_sob_medida');
 
 /** Situações reais que costumam virar um sistema sob medida. */
@@ -118,27 +125,65 @@ export default function Welcome({
             {/* Sistemas prontos: logo após a primeira dobra, para quem chega de um post sobre um produto. */}
             <section
                 id="sistemas"
-                className="scroll-mt-16 border-b border-slate-200 bg-slate-50 py-20 sm:py-24"
+                className="scroll-mt-16 bg-brand-navy py-16 text-white sm:py-24"
             >
                 <Container>
                     <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                         <SectionHeading
-                            eyebrow="Sistemas prontos"
-                            title="Sistemas criados e mantidos pela ABrasil."
-                            description="Cada produto mostra o estágio em que está e uma tarefa que você pode ver funcionando na demonstração."
+                            title="Conheça os sistemas que criamos"
+                            description="Software para a rotina de assistências técnicas, equipes de vendas e prospecção comercial."
+                            inverse
                         />
                         <Link
                             href="/sistemas"
-                            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-blue-hover"
+                            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-sky-200 hover:text-white"
                         >
                             Ver todos os sistemas{' '}
                             <ArrowRight className="size-4" />
                         </Link>
                     </div>
-                    <div className="mt-12 grid gap-6 md:grid-cols-2">
-                        {products.map((product) => (
-                            <ProductCard key={product.slug} product={product} />
-                        ))}
+                    <div className="mt-10 space-y-8 sm:mt-14">
+                        {featuredProduct && (
+                            <ProductShowcase
+                                product={featuredProduct}
+                                featured
+                            />
+                        )}
+                        <div className="grid gap-6 md:grid-cols-2">
+                            {availableProducts.map((product) => (
+                                <ProductShowcase
+                                    key={product.slug}
+                                    product={product}
+                                />
+                            ))}
+                        </div>
+                        {productsInReview.length > 0 && (
+                            <ul className="grid gap-x-8 border-t border-white/15 pt-2 sm:grid-cols-2">
+                                {productsInReview.map((product) => (
+                                    <li key={product.slug}>
+                                        <Link
+                                            href={`/sistemas/${product.slug}`}
+                                            className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 py-3 text-white hover:text-sky-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200"
+                                        >
+                                            <span className="font-semibold">
+                                                {product.name}
+                                            </span>
+                                            <span className="text-sm text-slate-300">
+                                                {
+                                                    productStatuses[
+                                                        product.status
+                                                    ].label
+                                                }
+                                            </span>
+                                            <ArrowUpRight
+                                                className="ml-auto size-4"
+                                                aria-hidden="true"
+                                            />
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
                     </div>
                 </Container>
             </section>
@@ -253,8 +298,6 @@ export default function Welcome({
                     </ul>
                 </Container>
             </section>
-
-            <SolutionsSlider />
 
             {/* Diferenciais */}
             <section className="py-20 sm:py-24">
@@ -559,71 +602,66 @@ export default function Welcome({
     );
 }
 
-function ProductCard({ product }: { product: Product }) {
+function ProductShowcase({
+    product,
+    featured = false,
+}: {
+    product: Product;
+    featured?: boolean;
+}) {
     return (
-        <article className="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white">
-            {product.screenshot && (
-                <img
-                    src={product.screenshot.src}
-                    alt={product.screenshot.alt}
-                    width={product.screenshot.width}
-                    height={product.screenshot.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[16/9] w-full border-b border-slate-200 object-cover object-top"
-                />
-            )}
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
-                <div className="flex items-center gap-4">
-                    <img
-                        src={product.logo}
-                        alt=""
-                        width={48}
-                        height={48}
-                        loading="lazy"
-                        className={`size-12 shrink-0 ${product.logoClass}`}
-                    />
-                    <div>
-                        <h3 className="text-xl font-semibold text-slate-900">
-                            {product.name}
-                        </h3>
-                        <p className={`text-sm font-medium ${product.accent}`}>
-                            {product.segment}
-                        </p>
-                        <div className="mt-2">
-                            <ProductStatusBadge status={product.status} />
-                        </div>
-                    </div>
+        <article
+            className={`grid min-w-0 overflow-hidden rounded-2xl border border-white/15 bg-white/5 ${featured ? 'lg:grid-cols-[2fr_3fr] lg:items-center' : 'content-start'}`}
+        >
+            <div className={`min-w-0 p-6 sm:p-8 ${featured ? 'xl:p-10' : ''}`}>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <h3 className="text-lg font-semibold">{product.name}</h3>
+                    <ProductStatusBadge status={product.status} />
                 </div>
-                <p className="mt-6 text-[15px] leading-7 text-slate-600">
-                    {product.tagline}
+                <p className="mt-2 text-sm text-slate-300">{product.segment}</p>
+                <p
+                    className={`mt-5 font-semibold tracking-tight text-balance ${featured ? 'text-2xl sm:text-3xl' : 'text-xl'}`}
+                >
+                    {product.showcase.title}
                 </p>
-                <div className="mt-5 rounded-md bg-slate-50 p-4">
-                    <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-                        Veja funcionando
-                    </p>
-                    <p className="mt-1 text-[15px] font-semibold text-slate-900">
-                        {product.showcase.title}
-                    </p>
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
-                        {product.showcase.description}
-                    </p>
-                </div>
-                <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
+                <p className="mt-3 text-sm leading-6 text-slate-300">
+                    {product.showcase.description}
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
                     <ButtonLink
                         href={`/sistemas/${product.slug}`}
-                        variant="primary"
+                        variant="inverse"
+                        arrow
                     >
                         Conhecer {product.name}
                     </ButtonLink>
-                    <ButtonLink
+                    <Link
                         href={contactHref(product.contactType)}
-                        variant="secondary"
+                        className="inline-flex min-h-11 items-center text-sm font-semibold text-sky-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200"
                     >
                         Solicitar demonstração
-                    </ButtonLink>
+                    </Link>
                 </div>
             </div>
+            {product.screenshot && (
+                <figure className="min-w-0 bg-white/5 p-3 sm:p-5">
+                    <a
+                        href={product.screenshot.src}
+                        className="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200"
+                        aria-label={`Ampliar captura do ${product.name}`}
+                    >
+                        <img
+                            src={product.screenshot.src}
+                            alt={product.screenshot.alt}
+                            width={product.screenshot.width}
+                            height={product.screenshot.height}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-auto w-full rounded-lg border border-white/20"
+                        />
+                    </a>
+                </figure>
+            )}
         </article>
     );
 }
