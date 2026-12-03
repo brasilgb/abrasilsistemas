@@ -171,9 +171,9 @@ function ProductSection({
                         </ButtonLink>
                     </div>
                 </div>
-                <div className="grid content-start gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 sm:grid-cols-2">
+                <div className="grid content-start gap-px overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-2">
                     {product.features.map((feature) => (
-                        <div key={feature.title} className="bg-white p-5">
+                        <div key={feature.title} className="bg-white p-5 ring-1 ring-slate-200">
                             <h3 className="text-sm font-semibold text-slate-900">
                                 {feature.title}
                             </h3>

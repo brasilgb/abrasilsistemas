@@ -143,9 +143,9 @@ export default function SistemaPage({
                         eyebrow="Funcionalidades"
                         title="O que o sistema faz."
                     />
-                    <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-2 lg:grid-cols-3">
                         {product.features.map((feature) => (
-                            <div key={feature.title} className="bg-white p-6">
+                            <div key={feature.title} className="bg-white p-6 ring-1 ring-slate-200">
                                 <h3 className="text-base font-semibold text-slate-900">
                                     {feature.title}
                                 </h3>

@@ -1202,6 +1202,11 @@ export const products: Product[] = [
                 description:
                     'Conversas de WebChat e WhatsApp reunidas em um só lugar, nos canais liberados para a empresa.',
             },
+            {
+                title: 'Inteligência artificial',
+                description:
+                    'Recursos de IA para apoio comercial, como o atendimento com IA, conforme a franquia contratada.',
+            },
         ],
         outcomes: [
             'Prospecção organizada em um só lugar',
