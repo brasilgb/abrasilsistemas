@@ -89,7 +89,7 @@ class PublicPages
         'vetorleads' => [
             'name' => 'VetorLeads',
             'title' => 'VetorLeads — prospecção e funil de vendas | ABrasil Sistemas',
-            'description' => 'Plataforma para organizar a prospecção e as oportunidades comerciais, com gestão de leads, funil de vendas, atendimento e recursos de IA para apoio comercial.',
+            'description' => 'Plataforma para organizar a prospecção e as oportunidades comerciais, com gestão de leads, funil de vendas e atendimento por WebChat e WhatsApp.',
             'os' => 'Web',
             'category' => 'BusinessApplication',
         ],
