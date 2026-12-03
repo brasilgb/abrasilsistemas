@@ -22,6 +22,7 @@ use App\Http\Controllers\BlogCommentController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EbookMercadoPagoWebhookController;
 use App\Http\Controllers\IndexNowKeyController;
+use App\Http\Controllers\LaunchInterestController;
 use App\Http\Controllers\PublicBlogController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SiteController;
@@ -59,6 +60,9 @@ Route::middleware(CaptureVisitOrigin::class)->group(function () {
     Route::get('blog', [PublicBlogController::class, 'index'])->name('blog.index');
     Route::get('blog/{post:slug}', [PublicBlogController::class, 'show'])->name('blog.show');
 });
+Route::post('avisos-de-lancamento', LaunchInterestController::class)
+    ->middleware('throttle:5,1,launch-interest')
+    ->name('launch-interests.store');
 Route::get('sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('sitemaps/{part}.xml', [SitemapController::class, 'part'])->whereNumber('part')->name('sitemap.part');
 Route::get('robots.txt', RobotsController::class)->name('robots');
