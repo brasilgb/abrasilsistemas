@@ -1,79 +1,61 @@
-# Execução de `correio.md`: ABRASIL-COMERCIAL-03 (publicação e ativação comercial)
+# Execução de `correio.md`: finalizar os ajustes comerciais e fazer push
 
-Data: 23/11/2026. O `correio.md` é diferente do anterior (o último executado foi ABRASIL-COMERCIAL-02) e foi executado.
+Data: 03/12/2026. O `correio.md` é diferente do anterior (ajustes comerciais antes da divulgação nas redes sociais) e foi executado.
 
-**Situação: publicada em produção e funcionando**, com formulário e notificação testados. Ficam pendentes verificações que exigem login, caixa de e-mail ou navegador (seção 7).
-
-## 1. Versão publicada
+**Situação: entregue, com push verificado.** O trabalho foi feito localmente, sem containers e sem deploy na VPS.
 
 | Item | Valor |
 |---|---|
-| Código | `effa997` (COMERCIAL-01 e 02), fast-forward sobre o `84ad8c8` que estava no ar |
-| Ajuste junto | `Dockerfile`: upload de 5 MB no PHP, já em produção desde a manhã e agora commitado |
-| Branch | `site/vetorsales-vetorleads` e `main`, por fast-forward (o `main` foi avançado depois, a pedido) |
-| Containers recriados | `abrasilsistema`, `-worker` e `-scheduler`. Nenhum outro produto foi recriado |
-| Transição | cerca de 5 s entre recriar, migrar e recarregar o nginx |
+| Branch | `site/vetorsales-vetorleads` (remoto `origin`, github.com/brasilgb/abrasilsistemas) |
+| Commit da entrega | `962f3b3de5f9deec1676be1516c271820ccf03b2`: `feat(site): selo "Em revisão", VetorFlex no catálogo e acompanhamento na proposta` |
+| Push | `979910c..962f3b3`, sem `--force`. SHA remoto = SHA local (conferido com `git fetch` e `git rev-parse`) |
+| Relatório | `correio.md` e este `executed.md` vão num commit separado, logo depois, na mesma branch |
 
-O commit deste relatório contém `Dockerfile`, `correio.md` e `executed.md`.
+O commit inclui também os ajustes locais da etapa anterior, que ainda não tinham commit: primeira dobra da home, página de contato com demonstração ou sob medida, rodapé e SEO da home. O `public/build/` regenerado também entrou. Não havia alterações alheias ao escopo no repositório.
 
-## 2. Backup e reversão
+## 1. VetorSmart e VetorFlex: "Em revisão"
 
-- Pasta: `/opt/infra-abrasil/backups/abrasilsistemas_20261123-comercial03` (checksums em `SHA256SUMS`).
-- `banco-final.sql.gz`: tirado segundos antes do deploy. `banco.sql.gz`: de minutos antes, **restaurado com sucesso** num MySQL 8.4 descartável. Também há cópias dos uploads, dos assets e das configurações.
-- As duas migrations foram aplicadas, revertidas e reaplicadas nessa cópia dos dados reais.
-- Imagens anteriores: tag `rollback-20261123-comercial03` nos três serviços.
-- **Reverter:** `migrate:rollback --step=2` com o código novo no ar; restaurar as tags `rollback-20261123-comercial03` como `latest`; `docker compose up -d --no-build --no-deps` nos três serviços; `apps.conf` da pasta de backup e `nginx -s reload`.
+- O status `demo` ("Em demonstração") foi substituído por **`review`, com o selo "Em revisão"** e a descrição "Pronto e em revisão antes da liberação comercial; a equipe apresenta o sistema em demonstração." O selo aparece na home, em `/sistemas`, na página do produto, no carrossel e no texto "Situação".
+- **VetorSmart:** o texto de implantação, o FAQ ("já pode ser contratado?") e as descrições de SEO deixaram de falar em "demonstração" como estágio.
+- **VetorFlex:** não estava no catálogo e foi incluído. As informações vêm do projeto `vetorflex`: catálogo de aplicações do `PlatformModuleSeeder`, página comercial, `docs/COMMERCIAL.md` e `docs/POS.md`.
+  - Segmento "Pequenos negócios"; gestão modular com clientes, produtos, compras, vendas, PDV, estoque, financeiro, Pix e documentos fiscais.
+  - **Veja funcionando:** escolher as aplicações e registrar uma venda no PDV, com a baixa no estoque e o lançamento no financeiro. O fluxo está confirmado em `docs/POS.md`.
+  - Captura real do painel (`painel.webp` do ambiente de demonstração) e logotipo oficial.
+  - Hero e og:image gerados por PHP GD a partir do símbolo oficial, no mesmo padrão do VetorSmart. A origem está registrada em `docs/imagens-do-site.md`.
+  - Página `/sistemas/vetorflex` com título, descrição e JSON-LD próprios, e entrada no sitemap.
+  - Tipo de contato `vetorflex` ("Demonstração — VetorFlex"), também nas palavras-chave do SEO.
+  - **Sem domínio público confirmado** (o `APP_URL` do projeto é um placeholder). Por isso `externalUrl` passou a ser opcional e a página do VetorFlex não mostra o botão de site externo nem teste grátis.
+- "Solicitar demonstração" continua nos dois produtos: botão do hero, formulário da página e `/contato?tipo=vetorsmart|vetorflex`.
 
-## 3. Migrations
+## 2. Acompanhamento
 
-Aplicadas, 0 pendentes: `2026_11_23_120000_add_commercial_origin_to_leads_table` e `2026_11_23_180000_adopt_commercial_request_statuses`. A única solicitação existente (nº 122) passou de Respondida para Em atendimento. Nenhum dado foi apagado.
+- O item "Condições por escrito" da seção Acompanhamento usa exatamente o texto pedido: **"As condições de suporte e as revisões após a implantação ficam definidas na proposta."**
+- Removidos: "Acompanhamos as primeiras semanas de operação" e o item "Suporte com quem desenvolveu" ("atendidas pela própria equipe que construiu o sistema"). A "Revisão do uso" agora diz: "Conferimos com quem usa o sistema se as telas ajudam na rotina e ajustamos o que atrapalha."
+- O exemplo da assistência técnica foi mantido.
+- Outros textos com a mesma promessa foram alinhados à proposta:
+  - diferencial "Contato com quem desenvolve" (agora "do diagnóstico à implantação");
+  - "Evolução depois da entrega";
+  - etapa "Evolução" do processo;
+  - etapa e FAQ de suporte da página Desenvolvimento de sistemas;
+  - "Relacionamento de longo prazo" em Sobre;
+  - descrição de SEO de `/sobre`.
 
-## 4. Ambiente e nginx
+## 3. Validação
 
-- `APP_ENV=production` e `APP_DEBUG=false` já estão fixados só para este serviço no compose. A variável compartilhada não foi alterada.
-- SMTP (Hostinger, 465), fila `database` e worker funcionando.
-- nginx, **somente** no bloco HTTPS de `abrasilsistemas.com.br`: gzip em HTML, CSS, JS, JSON e XML; cache de 1 ano (`immutable`) em `/build/assets/`; HTML mantém `no-cache, private`; `X-Content-Type-Options`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`; `X-Powered-By` removido.
-- Home: 73.949 bytes sem compressão, 16.158 com gzip.
-- HTTP e `www` redirecionam (301) para o domínio canônico em HTTPS.
-- HSTS não foi ligado: é difícil de desfazer e depende de decisão.
-
-## 5. Verificações no domínio público
-
-| Item | Resultado |
+| Verificação | Resultado |
 |---|---|
-| 32 URLs do sitemap e 3 páginas legais | todas 200, com um H1, canonical correto e viewport |
-| Dados estruturados | JSON-LD válido nas 32 URLs do sitemap. As páginas legais são `noindex` e não têm JSON-LD |
-| Conteúdo sem JavaScript | home 1.111 palavras, VetorOS 588, contato 241; nenhum marcador sem preencher |
-| robots.txt e sitemap | abertos e coerentes |
-| `seo:check --live` | tudo aprovado, "Pronto para indexação" |
-| `site:preflight` | aprovado, com 5 avisos (3 depois do ajuste da seção 6) |
-| Página inexistente | 404 |
-| `/solicitacoes` sem login | redireciona para `/login` |
-| Imagem enviada (`/storage`) | 200 |
-| Widget VetorChat | script presente nas 35 páginas públicas verificadas e respondendo 200 |
-| VetorOS, VetorLeads, VetorSales, VetorSmart, Desgarrados, n8n, WAHA | mesmos códigos de antes |
+| `npx tsc --noEmit` | sem erros |
+| `eslint` e `prettier --check` (arquivos alterados) / `pint --test` | ok |
+| `npm run build` | ok, **21** páginas pré-renderizadas (antes 20; entrou `/sistemas/vetorflex`) |
+| `php artisan test` (PublicSite, Seo, SeoService, CommercialCapture, SiteRequest, Prerender, InstitutionalChatWidget) | **157 testes, 1.737 asserções, todos passaram**. Novos: status "Em revisão" e página, sitemap e contato dos dois produtos; texto de acompanhamento sem as promessas antigas |
+| HTML pré-renderizado | home e `/sistemas` com o selo "Em revisão" e 0 ocorrências de "Em demonstração". Texto de acompanhamento presente 1 vez na home e "primeiras semanas" ausente. Os CTAs levam a `/sistemas/{produto}` e `/contato?tipo={produto}#formulario`, e o botão do hero do produto a `#orcamento` (âncora presente). O link `vetorsmart.com.br` aparece só na página do VetorSmart |
+| Servidor local (`php artisan serve`) | `/`, `/sistemas`, as duas páginas de produto, `/contato?tipo=vetorflex` e `vetorsmart`, hero e imagens respondem 200. O título e o og:image do VetorFlex conferem. `selectedType = vetorflex`. Sitemap com a URL nova |
+| Navegador | **não executado**: o Chrome DevTools MCP não encontrou o Chrome no WSL. Validação feita pelo HTML gerado |
 
-**Envio de homologação (um só):** solicitação nº 123, "HOMOLOGACAO COMERCIAL-03", com o próprio e-mail da empresa. Confirmação na tela, gravação com UTM e página de entrada, e o worker concluiu o `ContactFormReceived` em 2 s, aceito pelo SMTP. Depois foi **arquivada** pelo servidor, com registro no histórico (sem usuário, porque não houve login).
+## 4. Pendências
 
-## 6. SEO e dados institucionais
-
-- As configurações gravadas no painel **prevalecem** sobre o código. Nenhuma página tem metadados próprios no banco, e a home já exibe o título novo.
-- `default_title` e `default_description` gravados no banco estavam desatualizados (a descrição citava o VetorPet). Foram igualados ao padrão atual, com os valores anteriores no histórico de alterações de SEO. Os demais campos não mudaram.
-- Pré-render (conferido no código): contato e dados institucionais são preenchidos a cada requisição. Textos de serviços e produtos mudam só em novo build. Depoimentos, portfólio e últimos artigos da home dependem de JavaScript.
-- Nada foi presumido. Razão social, CNPJ, município/UF e horário estão vazios e não aparecem; a área de atendimento usa o padrão "Brasil".
-- **Para preencher:** Painel → SEO → Configurações: razão social, CNPJ (validado), município e UF (só publicados se a opção for marcada), área de atendimento, e-mail, telefone e horário.
-- Outros avisos do preflight: `SESSION_SECURE_COOKIE` não está definido (os cookies já saem com `secure`) e 2 tarefas com falha de 15 e 16/10, por senha SMTP recusada na época. Não foram reenviadas nem apagadas.
-
-## 7. Pendências
-
-Resolvidos depois da publicação: `main` avançado, nginx e montagem de `/storage` commitados na infra (só as linhas deste site), título e descrição padrão de SEO, e arquivamento da nº 123.
-
-1. **Caixa de entrada:** confirmar a chegada do e-mail em `contato@abrasilsistemas.com.br` (o servidor aceitou; a caixa não foi consultada).
-2. **Painel de Solicitações:** abrir no navegador e testar filtros e observação. Exige login.
-3. **Celular e widget no navegador:** não verificados. O navegador headless na VPS foi bloqueado pelo controle de permissões. Só foram conferidos viewport, HTML e carregamento do script.
-4. **Dados institucionais:** dependem de informação da empresa.
-5. Decidir sobre HSTS e sobre as 2 tarefas antigas com falha.
-
-## Não executado
-
-A suíte de testes não foi repetida, conforme o pedido. Reenvio duplicado e falha de SMTP não foram provocados em produção.
+1. **Conferência visual** da primeira dobra em desktop e celular (home e `/sistemas/vetorflex`). A home agora tem 5 cards de produto numa grade de 2 colunas, e o último fica sozinho na linha.
+2. **Ponteiro no `infra-abrasil`:** não foi atualizado. Ele só avança nos commits de deploy, e esta entrega não teve deploy. Além disso, o repositório principal tem alterações de outras frentes no índice (rename de `executed.md` staged e outros submódulos modificados). Atualizar quando a publicação for feita.
+3. **Produção:** a branch não foi publicada na VPS nem integrada ao `main`. Depois do deploy, conferir se Painel → SEO tem título ou descrição salvos que prevaleçam sobre os novos padrões. O `default_description` gravado no banco não cita o VetorFlex.
+4. **Termos de uso** (`legal/termos.tsx`): ainda listam os produtos sem o VetorFlex. Não alterei, porque é texto jurídico.
+5. **VetorFlex:** confirmar o domínio público quando existir, para reativar o botão do site externo e, se houver, o teste grátis.
