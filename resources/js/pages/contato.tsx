@@ -1,8 +1,7 @@
 import { Mail, MessageCircle } from 'lucide-react';
-import { Container, Eyebrow, HeroBackdrop } from '@/components/site/blocks';
+import { Container, Eyebrow } from '@/components/site/blocks';
 import { ContactForm, NextSteps } from '@/components/site/contact-form';
 import { SiteLayout } from '@/components/site/site-layout';
-import { heroImages } from '@/data/hero-images';
 import { products, services } from '@/data/site';
 import { useCompany, useContact, useSiteWhatsappUrl } from '@/lib/contact';
 
@@ -40,14 +39,13 @@ export default function Contato({
 
     return (
         <SiteLayout>
-            <section className="relative isolate overflow-hidden bg-brand-navy pt-28 pb-14 text-white sm:pt-32 sm:pb-16">
-                <HeroBackdrop image={heroImages.contato} />
+            <section className="ab-public-grid border-b border-stone-200 pt-28 pb-10 text-slate-950 sm:pt-32 sm:pb-14">
                 <Container>
-                    <Eyebrow inverse>Contato</Eyebrow>
+                    <Eyebrow>Contato</Eyebrow>
                     <h1 className="mt-4 max-w-3xl text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl">
                         Conte o que a sua empresa precisa resolver.
                     </h1>
-                    <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+                    <p className="mt-5 max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">
                         Sua mensagem chega direto à equipe que desenvolve as
                         soluções. Respondemos com perguntas objetivas e os
                         próximos passos.
@@ -55,9 +53,12 @@ export default function Contato({
                 </Container>
             </section>
 
-            <section id="formulario" className="scroll-mt-20 py-16 sm:py-20">
+            <section
+                id="formulario"
+                className="ab-public-paper scroll-mt-20 py-12 sm:py-16"
+            >
                 <Container className="grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16">
-                    <div className="relative rounded-lg border border-slate-200 p-6 sm:p-8">
+                    <div className="relative rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
                         <h2 className="text-xl font-semibold text-slate-900">
                             {formTitle}
                         </h2>

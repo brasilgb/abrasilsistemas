@@ -136,44 +136,34 @@ export function ButtonLink({
     );
 }
 
-/**
- * Foto de fundo de um hero navy. É a imagem principal da página, por isso carrega com prioridade
- * (só ela). O véu navy mantém o texto legível: uniforme no celular e mais aberto à direita
- * no desktop, onde não há texto. A `section` que a recebe precisa de `relative isolate overflow-hidden`.
- */
-export function HeroBackdrop({ image }: { image: HeroImage }) {
+export function HeroPhoto({ image }: { image: HeroImage }) {
     return (
-        <div className="absolute inset-0 -z-10">
-            <picture>
-                <source
-                    type="image/avif"
-                    srcSet={heroImageSrcSet(image.key, 'avif')}
-                    sizes="100vw"
-                />
-                <source
-                    type="image/webp"
-                    srcSet={heroImageSrcSet(image.key, 'webp')}
-                    sizes="100vw"
-                />
-                <img
-                    src={`/images/site/heroes/${image.key}-1280.webp`}
-                    alt={image.alt}
-                    width={1920}
-                    height={1080}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="size-full object-cover"
-                    style={{ objectPosition: image.position }}
-                />
-            </picture>
-            <div className="absolute inset-0 bg-brand-navy/85 lg:bg-transparent lg:bg-linear-to-r lg:from-brand-navy lg:from-30% lg:via-brand-navy/85 lg:to-brand-navy/50" />
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-brand-navy/80 to-transparent" />
-        </div>
+        <picture className="block overflow-hidden rounded-2xl border border-stone-200 bg-white">
+            <source
+                type="image/avif"
+                srcSet={heroImageSrcSet(image.key, 'avif')}
+                sizes="(min-width: 1024px) 580px, 100vw"
+            />
+            <source
+                type="image/webp"
+                srcSet={heroImageSrcSet(image.key, 'webp')}
+                sizes="(min-width: 1024px) 580px, 100vw"
+            />
+            <img
+                src={`/images/site/heroes/${image.key}-1280.webp`}
+                alt={image.alt}
+                width={1920}
+                height={1080}
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-video w-full object-cover"
+                style={{ objectPosition: image.position }}
+            />
+        </picture>
     );
 }
 
-/** Hero escuro das páginas internas: texto à esquerda, visual explicativo à direita. */
+/** Abertura das páginas internas com visual ao lado do conteúdo. */
 export function PageHero({
     eyebrow,
     title,
@@ -190,17 +180,16 @@ export function PageHero({
     image?: HeroImage;
 }) {
     return (
-        <section className="relative isolate overflow-hidden bg-brand-navy pt-28 pb-16 text-white sm:pt-32 sm:pb-20 lg:pb-24">
-            {image && <HeroBackdrop image={image} />}
+        <section className="ab-public-grid border-b border-stone-200 pt-28 pb-14 text-slate-950 sm:pt-32 sm:pb-20">
             <Container
-                className={`grid items-center gap-12 ${visual ? 'lg:grid-cols-[1fr_1.05fr]' : ''}`}
+                className={`grid items-center gap-12 ${visual || image ? 'lg:grid-cols-[1fr_1.05fr]' : ''}`}
             >
                 <div className="max-w-2xl">
-                    <Eyebrow inverse>{eyebrow}</Eyebrow>
+                    <Eyebrow>{eyebrow}</Eyebrow>
                     <h1 className="mt-4 text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl">
                         {title}
                     </h1>
-                    <p className="mt-6 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+                    <p className="mt-6 text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">
                         {lead}
                     </p>
                     {actions && (
@@ -209,7 +198,9 @@ export function PageHero({
                         </div>
                     )}
                 </div>
-                {visual && <div className="min-w-0">{visual}</div>}
+                <div className="min-w-0 empty:hidden">
+                    {visual ?? (image && <HeroPhoto image={image} />)}
+                </div>
             </Container>
         </section>
     );

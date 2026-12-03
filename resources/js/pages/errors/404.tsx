@@ -22,24 +22,24 @@ export default function NotFound({ gone = false }: { gone?: boolean }) {
                 <meta name="robots" content="noindex, nofollow" />
             </Head>
 
-            <section className="bg-brand-navy pt-28 pb-16 text-white sm:pt-36 sm:pb-24">
+            <section className="ab-public-grid pt-28 pb-16 text-slate-950 sm:pt-36 sm:pb-24">
                 <Container>
-                    <Eyebrow inverse>{gone ? 'Erro 410' : 'Erro 404'}</Eyebrow>
+                    <Eyebrow>{gone ? 'Erro 410' : 'Erro 404'}</Eyebrow>
                     <h1 className="mt-4 max-w-3xl text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl">
                         {gone
                             ? 'Esta página foi removida.'
                             : 'Página não encontrada.'}
                     </h1>
-                    <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+                    <p className="mt-5 max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">
                         O endereço que você tentou acessar não existe ou foi
                         movido. Os caminhos abaixo levam ao conteúdo principal
                         do site.
                     </p>
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                        <ButtonLink href="/" variant="inverse" arrow>
+                        <ButtonLink href="/" arrow>
                             Voltar para a página inicial
                         </ButtonLink>
-                        <ButtonLink href={whatsappUrl} variant="ghostInverse">
+                        <ButtonLink href={whatsappUrl} variant="secondary">
                             Falar com a equipe
                         </ButtonLink>
                     </div>

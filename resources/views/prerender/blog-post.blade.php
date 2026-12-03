@@ -6,7 +6,7 @@
 @endphp
 <main>
     <article>
-        <header class="border-b border-slate-200 bg-gradient-to-b from-blue-50 to-white py-14 sm:py-20">
+        <header class="ab-public-grid border-b border-stone-200 py-14 sm:py-20">
             <div class="mx-auto max-w-4xl px-5 sm:px-8">
                 <a href="/blog" class="text-sm font-bold text-brand-blue">Voltar ao blog</a>
                 @if (! empty($post['category']))

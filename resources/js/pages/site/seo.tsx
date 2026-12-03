@@ -12,7 +12,6 @@ import { ContactSection } from '@/components/site/contact-form';
 import { SeoIncluded } from '@/components/site/seo-included';
 import { SiteLayout } from '@/components/site/site-layout';
 import { ServiceVisual } from '@/components/site/visuals';
-import { heroImages } from '@/data/hero-images';
 import { findService, seoOffer } from '@/data/site';
 import type { Service } from '@/data/site';
 
@@ -48,13 +47,12 @@ export default function SeoPage({
                 title={service.hero.title}
                 lead={service.hero.lead}
                 visual={<ServiceVisual kind={service.visual} />}
-                image={heroImages[service.heroImage]}
                 actions={
                     <>
-                        <ButtonLink href={contact} variant="inverse" arrow>
+                        <ButtonLink href={contact} arrow>
                             {CTA_LABEL}
                         </ButtonLink>
-                        <ButtonLink href="#modalidades" variant="ghostInverse">
+                        <ButtonLink href="#modalidades" variant="secondary">
                             Ver modalidades
                         </ButtonLink>
                     </>
@@ -108,7 +106,7 @@ export default function SeoPage({
             </section>
 
             {/* O que o trabalho cobre */}
-            <section className="border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
+            <section className="ab-public-paper border-y border-stone-200 py-20 sm:py-24">
                 <Container>
                     <SectionHeading
                         eyebrow="O que fazemos"
@@ -199,7 +197,7 @@ export default function SeoPage({
             <SeoIncluded />
 
             {/* Etapas da contratação */}
-            <section className="border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
+            <section className="ab-public-paper border-y border-stone-200 py-20 sm:py-24">
                 <Container>
                     <SectionHeading
                         eyebrow="Como contratar"

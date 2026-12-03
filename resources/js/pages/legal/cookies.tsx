@@ -11,14 +11,14 @@ export default function PoliticaDeCookies() {
         <>
             <SeoHead />
 
-            <div className="ab-public-site ab-static-light min-h-screen overflow-x-hidden bg-white text-slate-900">
+            <div className="ab-public-site ab-static-light ab-public-paper min-h-screen overflow-x-hidden text-slate-900">
                 <SiteHeader />
 
                 <main className="mx-auto max-w-3xl px-4 pt-28 pb-24 sm:px-6 sm:pt-32">
                     <p className="text-xs font-extrabold tracking-[0.18em] text-brand-blue uppercase">
                         Legal
                     </p>
-                    <h1 className="mt-3 text-4xl font-black tracking-[-0.04em] text-slate-950">
+                    <h1 className="mt-3 text-4xl font-semibold tracking-tight text-slate-950">
                         Política de Cookies
                     </h1>
                     <p className="mt-3 text-sm text-slate-500">

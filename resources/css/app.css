@@ -254,3 +254,17 @@
 .dark .ab-public-site:not(.ab-marketing-home):not(.ab-static-light) [class*='from-white'] {
     background-image: linear-gradient(to bottom, #111c30, var(--color-brand-navy)) !important;
 }
+
+
+/* Superfícies das páginas públicas da ABrasil. */
+.ab-public-paper,
+.ab-public-grid {
+    background-color: #f6f4ee;
+}
+
+.ab-public-grid {
+    background-image:
+        linear-gradient(to right, #e8e4db 1px, transparent 1px),
+        linear-gradient(to bottom, #e8e4db 1px, transparent 1px);
+    background-size: 32px 32px;
+}

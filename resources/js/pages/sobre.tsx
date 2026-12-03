@@ -47,10 +47,10 @@ export default function Sobre() {
                 image={heroImages.sobre}
                 actions={
                     <>
-                        <ButtonLink href="/servicos" variant="inverse" arrow>
+                        <ButtonLink href="/servicos" arrow>
                             Conhecer soluções
                         </ButtonLink>
-                        <ButtonLink href={contactHref()} variant="ghostInverse">
+                        <ButtonLink href={contactHref()} variant="secondary">
                             Falar com a equipe
                         </ButtonLink>
                     </>

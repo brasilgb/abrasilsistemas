@@ -13,7 +13,6 @@ import { ContactSection } from '@/components/site/contact-form';
 import { SeoIncluded } from '@/components/site/seo-included';
 import { SiteLayout } from '@/components/site/site-layout';
 import { ServiceVisual } from '@/components/site/visuals';
-import { heroImages } from '@/data/hero-images';
 import { findService, processSteps } from '@/data/site';
 import type { Service } from '@/data/site';
 
@@ -41,16 +40,12 @@ export default function ServicePage({
                 title={service.hero.title}
                 lead={service.hero.lead}
                 visual={<ServiceVisual kind={service.visual} />}
-                image={heroImages[service.heroImage]}
                 actions={
                     <>
-                        <ButtonLink href="#orcamento" variant="inverse" arrow>
+                        <ButtonLink href="#orcamento" arrow>
                             Solicitar orçamento
                         </ButtonLink>
-                        <ButtonLink
-                            href="#como-funciona"
-                            variant="ghostInverse"
-                        >
+                        <ButtonLink href="#como-funciona" variant="secondary">
                             Como funciona
                         </ButtonLink>
                     </>
@@ -78,7 +73,7 @@ export default function ServicePage({
             </section>
 
             {/* O que entregamos */}
-            <section className="border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
+            <section className="ab-public-paper border-y border-stone-200 py-20 sm:py-24">
                 <Container>
                     <SectionHeading
                         eyebrow="O que entregamos"
@@ -137,7 +132,7 @@ export default function ServicePage({
             </section>
 
             {service.seoIncluded && (
-                <SeoIncluded className="border-y border-slate-200 bg-slate-50" />
+                <SeoIncluded className="ab-public-paper border-y border-stone-200" />
             )}
 
             {/* Processo */}

@@ -85,7 +85,7 @@ export default function Welcome({
 
     return (
         <SiteLayout>
-            <section className="border-b border-stone-200 bg-[#f6f4ee] pt-28 pb-16 text-slate-950 sm:pt-36 sm:pb-24">
+            <section className="ab-public-paper border-b border-stone-200 pt-28 pb-16 text-slate-950 sm:pt-36 sm:pb-24">
                 <Container>
                     <div className="max-w-3xl">
                         <h1 className="text-4xl leading-[1.07] font-semibold tracking-tight text-balance sm:text-6xl">
@@ -115,7 +115,7 @@ export default function Welcome({
             {/* Sistemas prontos: logo após a primeira dobra, para quem chega de um post sobre um produto. */}
             <section
                 id="sistemas"
-                className="scroll-mt-16 bg-[#f6f4ee] bg-[linear-gradient(to_right,#e8e4db_1px,transparent_1px),linear-gradient(to_bottom,#e8e4db_1px,transparent_1px)] bg-[size:32px_32px] py-16 text-slate-950 sm:py-24"
+                className="ab-public-grid scroll-mt-16 py-16 text-slate-950 sm:py-24"
             >
                 <Container>
                     <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

@@ -54,7 +54,7 @@ export default function BlogIndex({ posts, categories, tags, popularPosts, filte
         <BlogPublicLayout>
             <SeoHead />
 
-            <section className="border-b border-slate-200 bg-gradient-to-b from-blue-50 to-white py-16 sm:py-24">
+            <section className="ab-public-grid border-b border-stone-200 py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
                     <div className="max-w-3xl">
                         <p className="inline-flex items-center gap-2 text-sm font-bold text-brand-blue"><BookOpen className="size-4" /> Blog ABrasil Sistemas</p>

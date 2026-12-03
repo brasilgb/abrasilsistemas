@@ -8,7 +8,6 @@ import { ContactSection } from '@/components/site/contact-form';
 import { ProductStatusBadge } from '@/components/site/product-status';
 import { SiteLayout } from '@/components/site/site-layout';
 import { BrowserFrame } from '@/components/site/visuals';
-import { heroImages } from '@/data/hero-images';
 import { contactHref, products } from '@/data/site';
 import type { Product } from '@/data/site';
 
@@ -25,21 +24,21 @@ export default function Sistemas({
                 eyebrow="Sistemas prontos"
                 title="Produtos de software criados e mantidos pela ABrasil."
                 lead="Sistemas para segmentos específicos, usados pelo navegador e em evolução constante. Cada um mostra o estágio em que está: disponível, em revisão ou em desenvolvimento."
-                image={heroImages.sistemas}
                 visual={
                     vetorOs.screenshot ? (
                         <BrowserFrame
                             {...vetorOs.screenshot}
                             label="VetorOS · painel"
+                            priority
                         />
                     ) : undefined
                 }
                 actions={
                     <>
-                        <ButtonLink href="#vetoros" variant="inverse" arrow>
+                        <ButtonLink href="#vetoros" arrow>
                             Ver os sistemas
                         </ButtonLink>
-                        <ButtonLink href="#orcamento" variant="ghostInverse">
+                        <ButtonLink href="#orcamento" variant="secondary">
                             Solicitar demonstração
                         </ButtonLink>
                     </>
@@ -97,7 +96,7 @@ function ProductSection({
     return (
         <section
             id={product.slug}
-            className={`scroll-mt-20 py-20 sm:py-24 ${shaded ? 'border-y border-slate-200 bg-slate-50' : ''}`}
+            className={`scroll-mt-20 py-20 sm:py-24 ${shaded ? 'ab-public-paper border-y border-stone-200' : ''}`}
         >
             <Container className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
                 <div>

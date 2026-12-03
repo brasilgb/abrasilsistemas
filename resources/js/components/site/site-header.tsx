@@ -61,22 +61,24 @@ export function SiteHeader() {
     // `auth` pode faltar na página 404 renderizada pelo handler de exceções (sem middleware).
     const user =
         usePage<{ auth?: { user: User | null } }>().props.auth?.user ?? null;
+    const { url } = usePage();
+    const currentPath = url.split('?')[0];
     const [open, setOpen] = useState(false);
     const close = () => setOpen(false);
     const accountHref =
         user?.role === 'admin' ? '/atendimento' : '/settings/profile';
 
     return (
-        <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-brand-navy/95 text-white backdrop-blur">
-            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-                <PublicBrand inverse />
+        <header className="fixed inset-x-0 top-0 z-50 border-b border-stone-200 bg-[#f6f4ee]/95 text-slate-950 backdrop-blur">
+            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-6 sm:px-6 lg:px-8">
+                <PublicBrand />
 
                 <nav
-                    className="hidden items-center gap-7 text-sm font-medium text-slate-300 lg:flex"
+                    className="hidden items-center gap-7 text-sm font-medium text-slate-700 lg:flex"
                     aria-label="Navegação principal"
                 >
                     <DropdownMenu modal={false}>
-                        <DropdownMenuTrigger className="flex items-center gap-1 transition outline-none hover:text-white data-[state=open]:text-white">
+                        <DropdownMenuTrigger className="flex items-center gap-1 transition hover:text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue data-[state=open]:text-brand-blue">
                             Soluções
                             <ChevronDown className="size-3.5" />
                         </DropdownMenuTrigger>
@@ -127,7 +129,10 @@ export function SiteHeader() {
                         <Link
                             key={link.href}
                             href={link.href}
-                            className="transition hover:text-white"
+                            aria-current={
+                                currentPath === link.href ? 'page' : undefined
+                            }
+                            className="transition hover:text-brand-blue aria-[current=page]:font-semibold aria-[current=page]:text-brand-blue"
                         >
                             {link.label}
                         </Link>
@@ -137,11 +142,11 @@ export function SiteHeader() {
                 <div className="hidden items-center gap-5 lg:flex">
                     <Link
                         href={user ? accountHref : '/login'}
-                        className="text-sm font-medium text-slate-400 transition hover:text-white"
+                        className="text-sm font-medium text-slate-700 transition hover:text-brand-blue"
                     >
                         {user ? 'Minha conta' : 'Entrar'}
                     </Link>
-                    <BudgetLink className="inline-flex h-10 items-center gap-2 rounded-md bg-white px-4 text-sm font-semibold text-slate-900 transition hover:bg-slate-200">
+                    <BudgetLink className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-blue px-4 text-sm font-semibold text-white transition hover:bg-brand-blue-hover">
                         Solicitar orçamento
                     </BudgetLink>
                 </div>
@@ -149,7 +154,7 @@ export function SiteHeader() {
                 <div className="flex items-center gap-2 lg:hidden">
                     <BudgetLink
                         onClick={close}
-                        className="inline-flex h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-slate-900"
+                        className="inline-flex h-11 items-center rounded-lg bg-brand-blue px-3 text-sm font-semibold text-white"
                     >
                         Orçamento
                     </BudgetLink>
@@ -158,7 +163,7 @@ export function SiteHeader() {
                         aria-label={open ? 'Fechar menu' : 'Abrir menu'}
                         aria-expanded={open}
                         aria-controls="menu-movel"
-                        className="grid size-11 place-items-center rounded-md border border-white/15"
+                        className="grid size-11 place-items-center rounded-md border border-stone-300"
                         onClick={() => setOpen((value) => !value)}
                     >
                         {open ? (
@@ -173,42 +178,50 @@ export function SiteHeader() {
             {open && (
                 <nav
                     id="menu-movel"
-                    className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-brand-navy px-4 pt-2 pb-6 sm:px-6 lg:hidden"
+                    className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-stone-200 bg-[#f6f4ee] px-4 pt-2 pb-6 sm:px-6 lg:hidden"
                     aria-label="Navegação móvel"
                 >
-                    <p className="pt-4 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                    <Link
+                        href="/servicos"
+                        onClick={close}
+                        className="mt-3 block py-2 text-sm font-semibold text-brand-blue"
+                    >
                         Soluções
-                    </p>
+                    </Link>
                     {services.map((service) => (
                         <Link
                             key={service.slug}
                             href={`/${service.slug}`}
                             onClick={close}
-                            className="block py-2.5 text-[15px] text-slate-200"
+                            className="block py-2.5 text-[15px] text-slate-800"
                         >
                             {service.label}
                         </Link>
                     ))}
-                    <p className="pt-5 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                    <Link
+                        href="/sistemas"
+                        onClick={close}
+                        className="mt-3 block py-2 text-sm font-semibold text-brand-blue"
+                    >
                         Sistemas prontos
-                    </p>
+                    </Link>
                     {products.map((product) => (
                         <Link
                             key={product.slug}
                             href={`/sistemas/${product.slug}`}
                             onClick={close}
-                            className="block py-2.5 text-[15px] text-slate-200"
+                            className="block py-2.5 text-[15px] text-slate-800"
                         >
                             {product.name}
                         </Link>
                     ))}
-                    <div className="mt-4 border-t border-white/10 pt-2">
+                    <div className="mt-4 border-t border-stone-200 pt-2">
                         {mainLinks.slice(1).map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
                                 onClick={close}
-                                className="block py-2.5 text-[15px] text-slate-200"
+                                className="block py-2.5 text-[15px] text-slate-800"
                             >
                                 {link.label}
                             </Link>
@@ -216,14 +229,14 @@ export function SiteHeader() {
                         <Link
                             href={user ? accountHref : '/login'}
                             onClick={close}
-                            className="block py-2.5 text-[15px] text-slate-400"
+                            className="block py-2.5 text-[15px] text-slate-700"
                         >
                             {user ? 'Minha conta' : 'Entrar'}
                         </Link>
                     </div>
                     <BudgetLink
                         onClick={close}
-                        className="mt-4 flex h-11 items-center justify-center rounded-md bg-white text-sm font-semibold text-slate-900"
+                        className="mt-4 flex h-11 items-center justify-center rounded-lg bg-brand-blue text-sm font-semibold text-white"
                     >
                         Solicitar orçamento
                     </BudgetLink>

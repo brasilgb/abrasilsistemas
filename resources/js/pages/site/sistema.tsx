@@ -5,7 +5,7 @@ import {
     Container,
     Eyebrow,
     FaqList,
-    HeroBackdrop,
+    HeroPhoto,
     SectionHeading,
 } from '@/components/site/blocks';
 import { ContactSection } from '@/components/site/contact-form';
@@ -33,18 +33,15 @@ export default function SistemaPage({
 
     return (
         <SiteLayout>
-            <section className="relative isolate overflow-hidden bg-brand-navy pt-28 pb-16 text-white sm:pt-32 sm:pb-20">
-                <HeroBackdrop image={heroImages[product.heroImage]} />
+            <section className="ab-public-grid border-b border-stone-200 pt-28 pb-16 text-slate-950 sm:pt-32 sm:pb-20">
                 <Container>
                     <Link
                         href="/sistemas"
-                        className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-white"
+                        className="inline-flex items-center gap-2 text-sm text-slate-700 transition hover:text-brand-blue"
                     >
                         <ArrowLeft className="size-4" /> Sistemas prontos
                     </Link>
-                    <div
-                        className={`mt-8 grid items-center gap-12 ${product.screenshot ? 'lg:grid-cols-[0.9fr_1.1fr]' : ''}`}
-                    >
+                    <div className="mt-8 grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
                         <div className="max-w-2xl">
                             <div className="flex items-center gap-4">
                                 <img
@@ -55,7 +52,7 @@ export default function SistemaPage({
                                     className={`size-14 shrink-0 ${product.logoClass}`}
                                 />
                                 <div className="grid gap-2">
-                                    <Eyebrow inverse>{product.segment}</Eyebrow>
+                                    <Eyebrow>{product.segment}</Eyebrow>
                                     <ProductStatusBadge
                                         status={product.status}
                                     />
@@ -66,21 +63,17 @@ export default function SistemaPage({
                                 {product.tagline.charAt(0).toLowerCase() +
                                     product.tagline.slice(1)}
                             </h1>
-                            <p className="mt-6 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+                            <p className="mt-6 text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">
                                 {product.problem}
                             </p>
                             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                                <ButtonLink
-                                    href="#orcamento"
-                                    variant="inverse"
-                                    arrow
-                                >
+                                <ButtonLink href="#orcamento" arrow>
                                     Solicitar demonstração
                                 </ButtonLink>
                                 {secondaryHref && (
                                     <ButtonLink
                                         href={secondaryHref}
-                                        variant="ghostInverse"
+                                        variant="secondary"
                                     >
                                         {product.secondaryCtaLabel ??
                                             'Criar conta e testar grátis'}
@@ -88,11 +81,14 @@ export default function SistemaPage({
                                 )}
                             </div>
                         </div>
-                        {product.screenshot && (
+                        {product.screenshot ? (
                             <BrowserFrame
                                 {...product.screenshot}
                                 label={`${product.name} · painel`}
+                                priority
                             />
+                        ) : (
+                            <HeroPhoto image={heroImages[product.heroImage]} />
                         )}
                     </div>
                 </Container>
@@ -141,7 +137,7 @@ export default function SistemaPage({
                 </Container>
             </section>
 
-            <section className="border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
+            <section className="ab-public-paper border-y border-stone-200 py-20 sm:py-24">
                 <Container>
                     <SectionHeading
                         eyebrow="Funcionalidades"

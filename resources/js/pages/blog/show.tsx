@@ -86,7 +86,7 @@ export default function BlogShow({ post, relatedPosts }: Props) {
 
             <main>
                 <article>
-                    <header className="border-b border-slate-200 bg-gradient-to-b from-blue-50 to-white py-14 sm:py-20">
+                    <header className="ab-public-grid border-b border-stone-200 py-14 sm:py-20">
                         <div className="mx-auto max-w-4xl px-5 sm:px-8">
                             <Link
                                 href="/blog"

@@ -27,7 +27,7 @@ export default function Servicos({
                 lead="Sistemas, aplicativos, automações, integrações, sites, landing pages e SEO — desenvolvidos a partir do problema que a empresa precisa resolver e conectados entre si."
                 visual={<ServiceVisual kind="integration" />}
                 actions={
-                    <ButtonLink href="#orcamento" variant="inverse" arrow>
+                    <ButtonLink href="#orcamento" arrow>
                         Solicitar orçamento
                     </ButtonLink>
                 }
@@ -82,7 +82,7 @@ export default function Servicos({
                 </Container>
             </section>
 
-            <section className="border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
+            <section className="ab-public-paper border-y border-stone-200 py-20 sm:py-24">
                 <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
                     <SectionHeading
                         eyebrow="Tudo conectado"
