@@ -1168,7 +1168,7 @@ export const products: Product[] = [
         logoClass: 'rounded-xl bg-white object-contain p-1',
         accent: 'text-emerald-700',
         problem:
-            'Plataforma para organizar a prospecção e acompanhar oportunidades comerciais, reunindo gestão de leads, funil de vendas, atendimento por WebChat e WhatsApp e recursos de inteligência artificial para apoio comercial.',
+            'Plataforma para organizar a prospecção e acompanhar oportunidades comerciais, reunindo gestão de leads, funil de vendas, e atendimento por WebChat e WhatsApp.',
         pains: [
             'Empresas prospectadas em planilhas espalhadas',
             'Contatos repetidos e leads duplicados',
@@ -1201,11 +1201,6 @@ export const products: Product[] = [
                 title: 'Central de atendimento',
                 description:
                     'Conversas de WebChat e WhatsApp reunidas em um só lugar, nos canais liberados para a empresa.',
-            },
-            {
-                title: 'Inteligência artificial',
-                description:
-                    'Recursos de IA para apoio comercial, como o atendimento com IA, conforme a franquia contratada.',
             },
         ],
         outcomes: [
